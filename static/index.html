@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Copilote SAV E-Commerce — LumièrePro LED</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 980px; margin: 24px auto; padding: 0 16px; background: #f6f8fa; color: #1f2328; }
+    .card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 6px; margin-bottom: 12px; box-sizing: border-box; }
+    button { background: #0969da; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    pre { background: #0d1117; color: #e6edf3; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Copilote SAV E-Commerce — LumièrePro LED (Port 7000)</h1>
+  <div class="card">
+    <h2>Tester un ticket SAV</h2>
+    <label>ID Ticket <input id="ticket_id" value="SAV-901" /></label>
+    <label>ID Commande <input id="commande_id" value="CMD-8999" /></label>
+    <label>Type de demande
+      <select id="type_demande">
+        <option value="retour">retour</option>
+        <option value="litige">litige</option>
+        <option value="compatibilite">compatibilite</option>
+        <option value="geste_commercial">geste_commercial</option>
+        <option value="autre">autre</option>
+      </select>
+    </label>
+    <label>Montant commande (EUR) <input id="montant_commande_eur" type="number" step="0.01" value="88.50" /></label>
+    <label>Message client <textarea id="message_client" rows="3">Spot LED non posé sous 10 jours, emballage intact.</textarea></label>
+    <button onclick="envoyerTicket()">Analyser le ticket</button>
+    <h3>Résultat validé Pydantic</h3>
+    <pre id="resultat">En attente d'envoi...</pre>
+  </div>
+  <div class="card">
+    <h2>Historique SAV déjà traité</h2>
+    <pre id="historique">Chargement...</pre>
+  </div>
+  <script>
+    async function envoyerTicket() {
+      const payload = {
+        ticket_id: document.getElementById("ticket_id").value,
+        commande_id: document.getElementById("commande_id").value,
+        type_demande: document.getElementById("type_demande").value,
+        montant_commande_eur: parseFloat(document.getElementById("montant_commande_eur").value),
+        message_client: document.getElementById("message_client").value
+      };
+      const res = await fetch("/sav/analyser", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById("resultat").textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    fetch("/historique").then(r => r.json()).then(d => {
+      document.getElementById("historique").textContent = JSON.stringify(d.historique_sav_traite, null, 2);
+    });
+  </script>
+</body>
+</html>

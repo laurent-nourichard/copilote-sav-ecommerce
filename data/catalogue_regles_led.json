@@ -1,0 +1,149 @@
+{
+  "boutique": {
+    "nom": "LumièrePro LED",
+    "site": "https://lumierepro-led.example.fr",
+    "service_client": "sav@lumierepro-led.example.fr",
+    "devise": "EUR"
+  },
+  "catalogue": [
+    {
+      "sku": "LED-SPOT-9W-3000K",
+      "nom": "Spot LED encastrable 9W 810lm 3000K IP44 Dimmable",
+      "categorie": "spots_led",
+      "prix_unitaire_eur": 24.90,
+      "garantie_ans": 3,
+      "tension_alimentation": "230V AC 50Hz",
+      "dimmable": true,
+      "variateurs_compatibles": ["TRIAC trailing-edge", "RC"],
+      "stock_dispo": 140
+    },
+    {
+      "sku": "LED-RUBAN-24V-5M",
+      "nom": "Ruban LED COB 24V 14.4W/m 5m 3000K IP65",
+      "categorie": "rubans_led",
+      "prix_unitaire_eur": 49.00,
+      "garantie_ans": 2,
+      "tension_alimentation": "24V DC constant voltage",
+      "dimmable": true,
+      "variateurs_compatibles": ["PWM 24V", "Variateur 24V DC en sortie driver"],
+      "stock_dispo": 65
+    },
+    {
+      "sku": "LED-DRV-24V-100W",
+      "nom": "Driver / Alimentation LED 24V DC 100W (4.16A max) IP67",
+      "categorie": "alimentations_led",
+      "prix_unitaire_eur": 39.50,
+      "garantie_ans": 5,
+      "tension_entree": "200-240V AC 50/60Hz",
+      "tension_sortie": "24V DC",
+      "puissance_max_w": 100.0,
+      "stock_dispo": 85
+    },
+    {
+      "sku": "LED-RAIL-MAG-2M",
+      "nom": "Rail magnétique encastrable 48V 2m + 2 projecteurs 12W",
+      "categorie": "eclairage_rail",
+      "prix_unitaire_eur": 129.00,
+      "garantie_ans": 5,
+      "tension_alimentation": "48V DC",
+      "stock_dispo": 22
+    }
+  ],
+  "frais_de_port": {
+    "livraison_standard_eur": 6.90,
+    "seuil_franco_port_standard_eur": 120.00,
+    "livraison_express_24h_eur": 14.90,
+    "frais_retour_client_standard_eur": 5.90,
+    "frais_retour_erreur_ou_panne_averee_eur": 0.00,
+    "delai_expedition_heures": 24
+  },
+  "cgv_et_politique_retour": {
+    "delai_retractation_jours": 14,
+    "conditions_retour": "Produit neuf non posé, emballage d'origine complet avec accessoires et notices ; pour les rubans LED, bobine non coupée, non soudée et adhésif intact.",
+    "exclusions_retour_et_garantie": [
+      "Ruban LED coupé, raccourci, soudé ou collé puis décollé",
+      "Alimentation ou ruban 24V/48V branché directement sur le secteur 230V AC",
+      "Surcharge d'un driver au-delà de sa puissance nominale (ex. > 100W sur LED-DRV-24V-100W)",
+      "Utilisation d'un spot non dimmable sur variateur"
+    ],
+    "seuil_escalade_humaine_eur": 200.00,
+    "regle_frais_port_initial": "Les frais de port initiaux (6,90 EUR ou 14,90 EUR) ne sont remboursés que si la commande est retournée dans sa totalité sous 14 jours ou en cas d'erreur / défaut avéré imputable à LumièrePro LED."
+  },
+  "historique_sav_traite": [
+    {
+      "ticket_id": "SAV-2026-081",
+      "commande_id": "CMD-8812",
+      "date_traitement": "2026-11-18",
+      "type_demande": "retour",
+      "montant_commande_eur": 74.70,
+      "resume_demande": "3 spots LED-SPOT-9W-3000K commandés il y a 8 jours, non posés, erreur de teinte (3000K au lieu de 4000K).",
+      "decision": {
+        "reponse_client": "Votre demande de retour sous 14 jours pour vos 3 spots LED-SPOT-9W-3000K non installés est acceptée. Les frais de retour standard de 5,90 EUR s'appliquent (ou échange vers 4000K selon stock).",
+        "action_proposee": "accepter_retour_avec_frais_5_90",
+        "taux_remboursement_pct": 100.0,
+        "montant_estime_eur": 68.80,
+        "niveau_confiance": 0.95,
+        "escalade_requise": false,
+        "motif_escalade": null,
+        "sources_utilisees": [
+          {
+            "document_id": "CGV-LP-2026",
+            "section": "Article 6 - Droit de rétractation et retours",
+            "version": "2026.2",
+            "extrait": "Retour accepté sous 14 jours sur produits non posés en emballage complet ; frais de retour 5,90 EUR."
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "SAV-2026-094",
+      "commande_id": "CMD-8890",
+      "date_traitement": "2026-11-29",
+      "type_demande": "litige",
+      "montant_commande_eur": 88.50,
+      "resume_demande": "Ruban LED-RUBAN-24V-5M (49 EUR) + driver LED-DRV-24V-100W (39,50 EUR) : ruban coupé à 3,2 m par le client puis non allumé.",
+      "decision": {
+        "reponse_client": "Selon nos CGV (Article 7), un ruban LED coupé ou modifié n'est plus éligible au retour ou remboursement de rétractation. Un contrôle technique du driver 24V peut être réalisé.",
+        "action_proposee": "refuser_retour_ruban_coupe_verifier_driver",
+        "taux_remboursement_pct": 0.0,
+        "montant_estime_eur": 0.0,
+        "niveau_confiance": 0.92,
+        "escalade_requise": true,
+        "motif_escalade": "Litige sur produit découpé par le client ; vérification du driver 24V à confirmer.",
+        "sources_utilisees": [
+          {
+            "document_id": "CGV-LP-2026",
+            "section": "Article 7 - Exclusions de garantie et retours",
+            "version": "2026.2",
+            "extrait": "Exclusion des rubans LED coupés, raccourcis ou modifiés après livraison."
+          }
+        ]
+      }
+    },
+    {
+      "ticket_id": "SAV-2026-102",
+      "commande_id": "CMD-8945",
+      "date_traitement": "2026-12-06",
+      "type_demande": "compatibilite",
+      "montant_commande_eur": 135.90,
+      "resume_demande": "Client demande si le driver 100W supporte 14 m de ruban 14,4W/m (201,6W) et demande le coût des frais de port.",
+      "decision": {
+        "reponse_client": "14 m de ruban à 14,4 W/m représentent 201,6 W, ce qui dépasse la limite de 100 W du driver LED-DRV-24V-100W (il faut prévoir un driver adapté ou plusieurs alimentations). Livraison standard à 6,90 EUR (offerte dès 120 EUR).",
+        "action_proposee": "conseil_compatibilite_et_dimensionnement",
+        "taux_remboursement_pct": 0.0,
+        "montant_estime_eur": 0.0,
+        "niveau_confiance": 0.96,
+        "escalade_requise": false,
+        "motif_escalade": null,
+        "sources_utilisees": [
+          {
+            "document_id": "FICHE-TECH-24V",
+            "section": "Dimensionnement puissance drivers et frais de port",
+            "version": "2026.2",
+            "extrait": "Puissance totale <= puissance driver ; franco de port standard à 120,00 EUR, sinon 6,90 EUR."
+          }
+        ]
+      }
+    }
+  ]
+}

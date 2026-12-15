@@ -1,37 +1,72 @@
-from enum import Enum
-from typing import List, Optional
+from typing import Literal
 from pydantic import BaseModel, Field
 
 
-class TypeDemandeSAV(str, Enum):
-    RETOUR = "retour"
-    LITIGE = "litige"
-    COMPATIBILITE = "compatibilite"
-    GESTE_COMMERCIAL = "geste_commercial"
-    AUTRE = "autre"
-
-
-class TicketSAV(BaseModel):
-    ticket_id: str = Field(..., min_length=3)
-    commande_id: str = Field(..., min_length=3)
-    type_demande: TypeDemandeSAV
-    message_client: str = Field(..., min_length=5)
-    montant_commande_eur: float = Field(..., ge=0.0)
-
-
 class CitationRegle(BaseModel):
-    document_id: str
-    section: str
-    version: str
-    extrait: str = Field(..., max_length=400)
+    document_id: str = Field(..., description="Identifiant du document ou catalogue")
+    section: str = Field(..., description="Article, section ou référence/page")
+    version: str = Field(..., description="Version du document")
+    date_validite: str = Field(..., description="Date de validité")
+    extrait: str = Field(..., min_length=10, description="Extrait factuel sourcé")
+    score_pertinence: float = Field(..., ge=0.0, le=1.0)
 
 
-class DecisionTraitement(BaseModel):
-    reponse_client: str = Field(..., min_length=10)
-    action_proposee: str = Field(..., min_length=3)
-    taux_remboursement_pct: float = Field(..., ge=0.0, le=100.0)
-    montant_estime_eur: float = Field(..., ge=0.0)
-    niveau_confiance: float = Field(..., ge=0.0, le=1.0)
+class DemandeSAV(BaseModel):
+    message: str = Field(..., min_length=3)
+    reference_produit: str | None = Field(default=None)
+    code_sku: str | None = Field(default=None)
+    montant_commande_ht: float | None = Field(default=None, ge=0.0)
+    destination: str = Field(default="Hong Kong")
+    jours_depuis_livraison: int | None = Field(default=None, ge=0)
+    type_demande: Literal[
+        "technique", "commercial", "sav_panne", "retour_invendu", "livraison"
+    ] = "technique"
+
+
+class ReponseSAVSourcee(BaseModel):
+    decision: Literal["accepte", "refuse", "escalade", "information_sourcée"]
+    reponse_client: str = Field(..., min_length=15)
+    frais_port_calcules_ht: float | None = Field(default=None, ge=0.0)
+    avoir_estime_ht: float | None = Field(default=None, ge=0.0)
     escalade_requise: bool
-    motif_escalade: Optional[str] = None
-    sources_utilisees: List[CitationRegle] = Field(default_factory=list)
+    motif_escalade: str | None = Field(default=None)
+    sources_utilisees: list[CitationRegle] = Field(default_factory=list)
+
+
+class RequeteRechercheRegles(BaseModel):
+    question: str = Field(..., min_length=2)
+    top_k: int = Field(default=3, ge=1, le=10)
+
+
+class IdentificationPhotoReponse(BaseModel):
+    identifie: bool
+    escalade_requise: bool
+    motif_escalade: str | None = None
+    candidates: list[CitationRegle] = Field(default_factory=list)
+
+
+class ReindexReponse(BaseModel):
+    indexe: bool
+    collection: str
+    nb_points: int = Field(..., ge=0)
+    detail: str | None = None
+
+
+class CasEvalResultat(BaseModel):
+    nom: str
+    categorie: str
+    passe: bool
+    decision_obtenue: str
+    escalade_obtenue: bool
+    frais_port_obtenu_ht: float | None = None
+    avoir_estime_obtenu_ht: float | None = None
+    nb_sources: int = Field(..., ge=0)
+    detail: str
+
+
+class EvalSAVReponse(BaseModel):
+    total: int = Field(..., ge=0)
+    reussis: int = Field(..., ge=0)
+    echecs: int = Field(..., ge=0)
+    taux_reussite: float = Field(..., ge=0.0, le=100.0)
+    resultats: list[CasEvalResultat] = Field(default_factory=list)
